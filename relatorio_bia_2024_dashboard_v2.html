@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang='pt-br'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Relatório BIA 2024 - Dashboard Interativo</title>
+<style>
+:root{
+  --bg:#f7f7f9; --card:#ffffff; --text:#2e2e2e; --muted:#585858;
+  --orange:#ff6a00; --pink:#d63384; --purple:#6f42c1; --green:#28a745; --border:#e7e7e7;
+}
+*{box-sizing:border-box}
+html,body{font-size:14px}
+body{background:var(--bg);font-family:Segoe UI,Roboto,Arial,Helvetica,sans-serif;color:var(--text);margin:22px}
+h1{margin:0 0 14px;font-size:1.35rem;font-weight:800;color:#2f2f2f}
+.sub{color:var(--muted);margin-bottom:12px;font-size:.9rem}
+
+/* Utilitário de borda gradiente via pseudo-elemento */
+.grad-border{position:relative;border-radius:12px}
+.grad-border::before{content:"";position:absolute;inset:0;padding:1px;border-radius:12px;background:linear-gradient(135deg,var(--orange),var(--pink),var(--purple));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.grad-border > *{position:relative}
+
+.cards{display:grid;grid-template-columns:repeat(6,minmax(160px,1fr));gap:14px;margin:10px 0 18px}
+.card{background:var(--card);border:0;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card .label{font-size:.72rem;color:#555;margin-bottom:4px;font-weight:600}
+.card .value{font-size:1.4rem;font-weight:800;color:#252525}
+
+.table-wrap{background:var(--card);border:0;border-radius:12px;overflow:hidden}
+.table-head{padding:8px 10px;border-bottom:1px solid var(--border);background:#fff;color:#333;font-weight:700}
+.table-container{max-height:65vh;overflow-y:auto}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;font-size:.9rem}
+th{position:sticky;top:0;background:#fafafa;font-size:.72rem;text-transform:uppercase;color:#3a3a3a;letter-spacing:.02em;z-index:1}
+tr:hover{background:#fcfcff}
+
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:.72rem;color:#fff;margin-right:6px;margin-bottom:4px}
+.badge.sim{background:var(--green)}
+.badge.nao{background:var(--pink)}
+.btn-detalhes{color:var(--purple);font-weight:700;cursor:pointer;display:inline-block;margin-top:6px;font-size:.82rem}
+
+.painel{display:none;background:#fff;border-top:0;padding:12px}
+.painel.grad-border::before{padding:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item b{display:block;color:#2f2f2f;margin-bottom:3px;font-size:.72rem;text-transform:uppercase}
+.item{font-size:.9rem;color:#353535}
+.small{font-size:.78rem;color:#656565}
+.footer{margin-top:12px;color:#777;font-size:.78rem}
+</style>
+<script>
+function toggleDetails(id){
+  var p = document.getElementById('painel_'+id);
+  if(!p) return;
+  p.style.display = (p.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+</head>
+<body>
+  <h1>Relatório BIA 2024</h1>
+  <div class='sub'>Dashboard interativo | Base: Questionário BIA 2024 (Business Impact Analysis) (1-12).xlsx | Gerado em 10/03/2026 12:37</div>
+  
+<div class='cards'>
+  <div class='grad-border card'><div class='label'>Total de Processos</div><div class='value'>12</div></div>
+  <div class='grad-border card'><div class='label'>Processos com Plano de Contingência (Negócio)</div><div class='value'>10</div></div>
+  <div class='grad-border card'><div class='label'>Processos com Plano de Contingência (TI/TA)</div><div class='value'>7</div></div>
+  <div class='grad-border card'><div class='label'>Processos com Plano de Recuperação de Dados</div><div class='value'>8</div></div>
+  <div class='grad-border card'><div class='label'>RTO médio (horas)</div><div class='value'>13.0h</div></div>
+  <div class='grad-border card'><div class='label'>RPO médio (horas)</div><div class='value'>14.0h</div></div>
+</div>
+
+  
+<div class='grad-border table-wrap'>
+  <div class='table-head'>Lista de processos (role para ver todos)</div>
+  <div class='table-container'>
+    <table>
+      <thead>
+        <tr>
+          <th>Processo</th>
+          <th>Responsável</th>
+          <th>Unidade</th>
+          <th>Diretoria</th>
+          <th>Departamento</th>
+          <th>RTO</th>
+          <th>RPO</th>
+          <th>Planos e Detalhes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+    <tr>
+      <td>Sistema Elétrico</td>
+      <td>Gustavo Ludgero, gustavo.ludgero@arcelormittal.com.br, +55 (27) 99241-7171</td>
+      <td>ArcelorMittal Tubarão;</td>
+      <td>DI - Vice Presidência de Operações Tubarão, Vega e Contagem</td>
+      <td>ICE</td>
+      <td>Menos de 6 horas</td>
+      <td>Menos de 6 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge sim'>TI/TA: Sim</span><span class='badge sim'>Recuperação: Sim</span><br><span class='btn-detalhes' onclick="toggleDetails('1')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_1' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Sistema Elétrico</div>
+            <div class='item'><b>Tipo do processo</b>Primário</div>
+            <div class='item'><b>Descrição do processo</b>O processo do Centro de Energia da Utilidades tem por objetivo fornecer energia elétrica para as unidades operacionais da ArcelorMittal Tubarão.</div>
+            <div class='item'><b>Impacto operacional</b>Severo</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>i &gt; 800</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>400 &lt; i &lt;= 800</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Severo</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Alta (&gt;=3)</div>
+            <div class='item'><b>Sistemas utilizados</b>O Sistema de Gestão do Centro de Energia da Utilidades.</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>Menos de 6 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>Sistema de monitoramento de variáveis elétricas, bem como manobras no sistema elétrico.<br>Em caso de contingência, será necessário alocar um operador em cada estação recebedora, para acompanhamento das variáveis bem como manobras local. Não há possibilidade de manter um operador alocado por mais de 6 horas por diversas condições: Fisiológicas, ergonômicas além dos riscos associados em realizar manobras de forma manual no sistema elétrico.; O Controle de demanda de compra/venda de energia é realizado a cada 15 minutos, utilizando informações do banco de dados.; Possibilidade de Parada de todos os consumidores de energia elétrica da Usina; O Sistema de Gestão do Centro de Energia da Utilidades tem por objetivo possibilitar aos usuários a operação do sistema elétrico da ArcelorMittal Tubarão, bem como o controle de demanda de compra e venda de energia, e ainda, distribuir dados para o Computador de Processo (PROCOM) da Utilidades.; Está em fase de elaboração o padrão para o primeiro atendimento e recuperação caso haja um desastre (DRP).</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Gestão de Entrada e Saída de Materiais</td>
+      <td>Alessandro Leonardo Nardotto de Morais alessandro.morais@arcelormittal.com.br (27) 9.9292-3639</td>
+      <td>ArcelorMittal Tubarão;</td>
+      <td>PDP - Diretoria de Pessoas Bem-Estar, Saúde e Segurança Planos LATAM</td>
+      <td>PHXP - Gerência de Área de Segurança Patrimonial</td>
+      <td>12 horas</td>
+      <td>Menos de 6 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge nao'>TI/TA: Não</span><span class='badge nao'>Recuperação: Não</span><br><span class='btn-detalhes' onclick="toggleDetails('2')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_2' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Gestão de Entrada e Saída de Materiais</div>
+            <div class='item'><b>Tipo do processo</b>Suporte</div>
+            <div class='item'><b>Descrição do processo</b>Sistema responsável pelo controle de entrada de saída de materiais de clientes, fornecedores e contratadas.<br>Área gestora cria lista de materiais - Agente de segurança confere e registra no sistema para criação de saldo - área gestora cria documento de saída baseado no saldo existente  - agente de segurança confere documento de saída e registra, eliminando saldo.<br>Objetivo: evitar ocorrências patrimoniais e retenção de materiais.</div>
+            <div class='item'><b>Impacto operacional</b>Alto</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Baixo</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Alta (&gt;=3)</div>
+            <div class='item'><b>Sistemas utilizados</b>SAP ECC<br></div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>12 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>Portarias - 24horas.; Em caso de quedas de sistema todas as liberações são feitas através de acordos gerencias. Possível suportar até 12 horas, sem rastreabilidade.; Risco de rastreabilidade de equipamentos que adentram a companhia. <br>Impossibilidade de retirada de equipamentos pertencentes a clientes, contratados e fornecedores.; Multas contratuais em caso de ocorrências patrimoniais de retenção de material.; Sistema apoia todos os departamentos da empresa, em caso de falha, possibilita desvio de materiais e saída de materiais de forma irregular.; Somente alinhamento com a supervisão da Segurança Patrimonial atuante no turno.; Não existe nenhum plano de contingência especial para o sistema, apenas backup padrão da TI.</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Gerenciamento de placas pelo Nível 2</td>
+      <td>Leonardo Lira Alves; leonardo.lira@arcelormittal.com.br; +55 27 99228-7783 / +55 27 3348-3504</td>
+      <td>ArcelorMittal Tubarão;</td>
+      <td>DI - Vice Presidência de Operações Tubarão, Vega e Contagem</td>
+      <td>IDB - Gerência Geral de Produção de Bobinas e Acabamento.</td>
+      <td>Menos de 6 horas</td>
+      <td>Menos de 6 horas</td>
+      <td><span class='badge nao'>Negócio: Não</span><span class='badge sim'>TI/TA: Sim</span><span class='badge sim'>Recuperação: Sim</span><br><span class='btn-detalhes' onclick="toggleDetails('3')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_3' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Gerenciamento de placas pelo Nível 2</div>
+            <div class='item'><b>Tipo do processo</b>Primário</div>
+            <div class='item'><b>Descrição do processo</b>Gerenciamento do recebimento, organização e abastecimento da mesa de enfornamento através da mesa de aproximação do forno de reaquecimento de placas.</div>
+            <div class='item'><b>Impacto operacional</b>Severo</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>400 &lt; i &lt;= 800</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Alto</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Alta (&gt;=3)</div>
+            <div class='item'><b>Sistemas utilizados</b>Slab Yard Management é o sistema principal (SYM)</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>Menos de 6 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>O processo do pátio de placas é chave para a continuidade da laminação de tiras a quente e vazão de produção das máquinas de lingotamento contínuo. O pátio também realiza despacho e recebimento de placas. Logo o impacto nesse processo, pode repercutir em gargalos de produção em outras áreas adjacentes, que dependem do funcionamento dele.; O processo do pátio é vital para o controle das atividades realizadas. Sem o sistema que realiza o gerenciamento das movimentações de produto, a rastreabilidade das placas será comprometida e por consequência a confiabilidade para continuação da execução do processo. Logo, o tempo de indisponibilidade é determinante e agravante para o atraso e impactos nas áreas fornecedoras/clientes do pátio de placas.; Havendo perda, a localização dos produtos será diretamente impactada, e assim a confiabilidade para execução do processo também. Logo é necessário que os dados perdidos sejam recuperados, ao ponto de que seja reestabelecido o ponto ótimo para retorno da operação do pátio de placas do LTQ.; Momorial de cálculo de perda financeira por lucro cessante:<br>($ HRC) * (Produtividade t/h) * (UR%) = Perda de produção horária<br>(750$/t) * (720t/h) * (73,00%) = 395KUSD por hora<br>Qualquer queda gera uma grande perda financeira, baseada na perda de produção, pois a laminação de tiras a quente encerrará.<br>Impacto Financeiro por Penalidades Contratuais e Legais:<br>Hoje há previsão nos contratos onde cada um existe uma multa ou penalidade prevista. Porém, não foi identificado nenhum caso em que foi aplicado. Normalmente há negociação de entrega no formato carry-over postergando o prazo acordado e assim não havendo incidência de multas.<br>; Impacto classificado como severo pois o sistema é responsável por gerenciar os produtos e produção.<br>O impacto causado pela parada do processo afeta a diversas áreas sendo elas fornecedoras (escoamento de produção) ou cliente (consumo de produtos).; As áreas impactadas ficarão incapacitadas de realizar escoamento de sua produção, logo o impacto a fornecedores se caracteriza como alto. De mesma forma, o impacto será refletido a áreas clientes, que dependem do funcionamento do pátio para continuar seus respectivos planos de produção.; SYM é o sistema de nível 2 que gerencia as atividades do pátio de placas do LTQ. Os demais sistemas envolvidos na gestão do pátio atuam como auxiliares provedores de informação ou como clientes do sistema do pátio de placas do LTQ. São eles: CPCS, SGOPP, Sistema de Nível 2 das máquinas de lingotamento contínuo (MLC1, MLC2 e MLC3) e SCC.; Hoje não existe um procedimento formal, mas há formas de se contornar opcionalmente o impacto causado pela interrupção do sistema controlador do processo. Ainda não há um padrão definido e vigente.; Ainda em comissionamento uma cópia do servidor de produção, hoje virtualizado, para permanecer em &quot;stand-by&quot;, assim agilizando ainda mais a contingência do servidor de aplicação.; No caso de uma falha que afete o servidor de produção e/ou banco de dados, e o processo no pátio não seja interrompido, o que poderá ser realizado é a retificação das informações de posição das placas no pátio com auxílio de dados de outros sistemas e dados provenientes de anotações realizadas pelos operadores e possivelmente a realização de um inventário de placas.</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Processo de Gestão de Ativos</td>
+      <td>Ricardo Sodré, ricardo.sodre@arcelormittal.com.br  </td>
+      <td>ArcelorMittal Contagem;ArcelorMittal Tubarão;ArcelorMittal Vega;</td>
+      <td>DI - Vice Presidência de Operações Tubarão, Vega e Contagem</td>
+      <td>IDE - Gerência Geral de Engenharia, Implementação de Projetos e Gestão de Ativos</td>
+      <td>6 horas</td>
+      <td>6 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge nao'>TI/TA: Não</span><span class='badge sim'>Recuperação: Sim</span><br><span class='btn-detalhes' onclick="toggleDetails('4')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_4' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Processo de Gestão de Ativos</div>
+            <div class='item'><b>Tipo do processo</b>Suporte</div>
+            <div class='item'><b>Descrição do processo</b>O processo envolve o cadastro dos ativos, os planos de manutenção, as atividades de inspeção,<br>planejamento/programação/controle do bloqueio de energias/execução de atividades de<br>manutenção, calibração de instrumentos, analise de falhas e registro/tratamento de anomalias<br>para os equipamentos de produção</div>
+            <div class='item'><b>Impacto operacional</b>Alto</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Irrelevante</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Alta (&gt;=3)</div>
+            <div class='item'><b>Sistemas utilizados</b>SAP ECC ARMP<br>SAP BW ARMP<br>SAP FIORI</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>6 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>Os períodos críticos para o processo ocorrem na semana que antecede as grandes paradas dos<br>equipamentos de produção.; Indisponibilidade superior a 6 horas no processo de parada programada e 12 horas no<br>processo de rotina impossibilitará atuação das equipes de manutenção, próprias e contratadas,<br>gerando ociosidade, congestionamento de atividades e a não sistematização dos<br>bloqueios/impedimentos dos equipamentos de área fragilizando o processo de segurança do<br>trabalho; Indisponibilidade superior a 6 horas no processo de parada programada e 12 horas no<br>processo de rotina impossibilitará atuação das equipes de manutenção, próprias e contratadas,<br>gerando ociosidade, congestionamento de atividades e não sistematização dos impedimentos<br>dos equipamentos de área fragilizando o processo de segurança do trabalho.; Atrasos acima de 12 horas podem gerar pagamentos de horas extras e improdutividade a<br>fornecedores, que vão depender do volume de serviços pendentes de programação/execução.; Nas indisponibilidades abaixo de 6 horas acarretará Insatisfação dos Usuários.<br>Nas indisponibilidades acima de 6 horas, além da Insatisfação dos Usuários poderá ocorrer a<br>não sistematização dos impedimentos dos equipamentos de área fragilizando o processo de<br>segurança do trabalho.<br>Nas indisponibilidades acima de 12 horas podem gerar atraso no início / retorno das paradas<br>programadas dos equipamentos de produção a depender da fase de bloqueio das ordens de serviço.; A indisponibilidade do sistema de manutenção não afeta a reputação e imagem institucional /<br>corporativa da ARCELORMITTAL perante a sociedade e ao mercado de capitais, seus clientes no<br>mercado interno / externo. A imagem perante o fornecedor não é afetada, pois a<br>indisponibilidade do sistema não é fator relevante para a imagem da AMT. A imagem só será<br>afetada caso a AMT não reconheça as horas improdutivas a serem pagas.; Os usuários devem ser treinados nos padrões que contém as documentações necessárias para a execução dos serviços na contingência.; Não existe nenhum sistema de contingência para executar as mesmas funcionalidades do SAP ARMP.; A recuperação de informações envolve as mesmas tarefas/funcionalidades que o usuário<br>executa normalmente</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Aproveitamento Automático de Produtos</td>
+      <td>(Patrícia Alvarenga Borges / patricia.alvarenga@arcelormittal.com.br/ 2799249-8519) e James Mohallem / james.mohallem@arcelormittal.com.br/ 2799253-0597</td>
+      <td>ArcelorMittal Tubarão;</td>
+      <td>DC e DI</td>
+      <td>IXMM e CPGP</td>
+      <td>48 horas</td>
+      <td>48 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge sim'>TI/TA: Sim</span><span class='badge sim'>Recuperação: Sim</span><br><span class='btn-detalhes' onclick="toggleDetails('5')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_5' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Aproveitamento Automático de Produtos</div>
+            <div class='item'><b>Tipo do processo</b>Primário</div>
+            <div class='item'><b>Descrição do processo</b>O sistema permite a avaliação de 100% do estoque e materiais de excesso em pedidos, visando a realocação em pedidos da carteira, aumentando substancialmente o leque de possibilidades de aproveitamento em pedidos “prime” e melhorando o atendimento aos clientes.</div>
+            <div class='item'><b>Impacto operacional</b>Severo</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Médio</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Alta (&gt;=3)</div>
+            <div class='item'><b>Sistemas utilizados</b>Sistemas: Aproveitamento de placas WEB - CPCS, Aproveitamento de material do LTQ – CPCS, Aproveitamento interativo PSI (MATERIAL ORDER ALLOCATION – MOA) e aproveitamento automático PSI (Material Allocation – MA)</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>48 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>A não execução do sistema implica em acúmulo de materiais que necessitam de realocação, sobrecarregando a equipe que lida com essa atividade, além dos pátios onde os materiais estão disponíveis.; O sistema é integrado ao CPCS, toda a carga de dados de pedidos e materiais podem ser prontamente recuperados dos bancos de dados do &quot;legado&quot;. As configurações de regras ficam no banco do sistema de aproveitamento (Factory Model, possui backup a cada duas horas).; Tomando como base os dados de 2024: Ao considerar a premissa de perdas (placa) de 117 USD/t para venda como segunda qualidade e de 177 USD/t se sucateadas, depreciação média = 0.8*117+0.2*177= 129USD/t. <br>Ao anualizar o volume aproveitado em 2024 teríamos 631kt. O aumento de eficiência de 20% implica em um volume 126kt, que é equivalente 16.2M, que em 48 horas significa = 16.2M/365*2 = 90.000 USD.; Áreas impactadas: Aciaria, Condicionamento, LTQ, Logística e normas estratégicas (Exemplo: PUDC) Filiais e Clientes impactos (Exemplo: AMG, Filial SC, AMD, AM Contagem); Com relação ao impacto médio dos clientes tratamos de forma direta os clientes do próprio grupo: Filial SC, AMD, AMG;; - Aproveitamento de placas WEB – CPCS: Sistema de aproveitamento manual de placas no MES de Tubarão “CPCS” (PLACA). Na impossibilidade de uso do sistema automático, pode ser usado para realizar os aproveitamentos mais prioritários/urgentes por um determinado período. - Aproveitamento de material do LTQ – CPCS: Sistema de aproveitamento manual de bobinas no MES de Tubarão “CPCS” (LTQ). Na impossibilidade de uso do sistema automático, pode ser usado para realizar os aproveitamentos mais prioritários/urgentes por um determinado período. - Aproveitamento interativo PSI MATERIAL ORDER ALLOCATION (MOA): Sistema de aproveitamento manual de placas e bobinas da PSI. Na impossibilidade de uso do sistema automático, pode ser usado para realizar os aproveitamentos mais prioritários/urgentes por um determinado período. - Aproveitamento automático PSI - Material Allocation (MA): Sistema de aproveitamento automático de placas e bobinas da PSI.</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Gestão de Entrada e Saída de Visitantes</td>
+      <td>Alessandro Leonardo Nardotto de Morais - alessandro.morais@arcelormittal.com.br - 27 99292-3639</td>
+      <td>ArcelorMittal Tubarão;</td>
+      <td>PDP - Diretoria de Pessoas Bem-Estar, Saúde e Segurança Planos LATAM</td>
+      <td>PHXP</td>
+      <td>Menos de 6 horas</td>
+      <td>Menos de 6 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge nao'>TI/TA: Não</span><span class='badge nao'>Recuperação: Não</span><br><span class='btn-detalhes' onclick="toggleDetails('6')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_6' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Gestão de Entrada e Saída de Visitantes</div>
+            <div class='item'><b>Tipo do processo</b>Suporte</div>
+            <div class='item'><b>Descrição do processo</b>Sistema utilizado para liberação de acessos de visitantes, prestadores de serviços e entregadores de materiais.<br>Responsável da área cria liberação de sistema, Crachá impresso na recepção ou toten de auto-atendimento. Apresenta ao agente de segurança acompanhado de documento.</div>
+            <div class='item'><b>Impacto operacional</b>Baixo</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Baixo</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Alta (&gt;=3)</div>
+            <div class='item'><b>Sistemas utilizados</b>SAP ECC</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>Menos de 6 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>Período crítico: parte da manhã: 6:00 as 9:00 hs.; Acesso de prestadores de serviços de diversas áreas; Somente Backup padrão da TI.</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Fechamento De Custos</td>
+      <td>Alessandra Costa - alessandra.costa@arcelormittal.com.br</td>
+      <td>ArcelorMittal Tubarão;ArcelorMittal Contagem;ArcelorMittal Vega;</td>
+      <td>DF - Diretoria de Finanças Aços Planos LATAM </td>
+      <td>FFI - Gerência de Controladoria Industrial.</td>
+      <td>6 horas</td>
+      <td>Menos de 6 horas</td>
+      <td><span class='badge nao'>Negócio: Não</span><span class='badge nao'>TI/TA: Não</span><span class='badge sim'>Recuperação: Sim</span><br><span class='btn-detalhes' onclick="toggleDetails('7')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_7' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Fechamento De Custos</div>
+            <div class='item'><b>Tipo do processo</b>Gerenciamento</div>
+            <div class='item'><b>Descrição do processo</b>Consolidação e apuração mensal dos custos fixos e variáveis para formação do custo do produto na cadeia produtiva.<br></div>
+            <div class='item'><b>Impacto operacional</b>Irrelevante</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>100 &lt; i &lt;= 200</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Irrelevante</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Baixo (&lt;1)</div>
+            <div class='item'><b>Sistemas utilizados</b>SAP e Sistemas Legados de Apontamentos de Produção(CPCS, GPAO).</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>6 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>Nd.; Nd.; Nd.; N.d; N.d; N.d; N.d.; N.d.; N.d; Não há necessidade de treinamento pois existe uma equipe interna de TI - especialista em dados.</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>CRM - Tratamento de Manifestação de Cliente</td>
+      <td>André carvalho Prado, andre.prado@arcelormittal.com.br, (27) 3348-2220</td>
+      <td>ArcelorMittal Tubarão;ArcelorMittal Vega;</td>
+      <td>DC - Vice Presidência Comercial Aços Planos LATAM</td>
+      <td>CIA</td>
+      <td>24 horas</td>
+      <td>24 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge sim'>TI/TA: Sim</span><span class='badge nao'>Recuperação: Não</span><br><span class='btn-detalhes' onclick="toggleDetails('8')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_8' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>CRM - Tratamento de Manifestação de Cliente</div>
+            <div class='item'><b>Tipo do processo</b>Suporte</div>
+            <div class='item'><b>Descrição do processo</b>O processo diz respeito à comunicação com os clientes, tais como: registro de reclamações com workflow para as áreas de planejamento de produção, logística, metalurgia e áreas operacionais, há ainda processos de concessão/prorrogação de créditos referentes a anormalidades relatadas pelos clientes quando do recebimento/processamento do material bem como sinistros ocorridos durante o processo de entrega dos produtos.<br>Inclui também o tratamento das reclamações incluindo plano de ação e análise da eficácia no cliente.</div>
+            <div class='item'><b>Impacto operacional</b>Irrelevante</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Médio</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Alta (&gt;=3)</div>
+            <div class='item'><b>Sistemas utilizados</b>SAP ECC<br>CPCS<br>GPAO</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>24 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>O sistema é utilizado de forma contínua. É usado principalmente no horário administrativo.; Existem casos em que o cliente necessita de informações para processar o material em seu equipamento e a indisponibilidade do processo de negócio afeta o processamento do material no cliente.; O processo apoiado pelo sistema será interrompido internamente, porém continua com o atendimento do que for possível através de e-mail com o cliente.; As áreas impactadas podem ser: Logística, Vendas, e assistência técnica.; A premissa é que o processo esteja rodando em contingência atendendo o cliente nas situações de maior relevância.; Esta atividade já é conhecida pelo negócio em caso de necessidade da contingência; No momento da indisponibilidade, a equipe de TI é acionada e inicia os procedimentos de contingência da infraestrutura de sistema – ativação dos ambientes de espelhamento, recuperação do ambiente inoperante e, caso ocorra perda de dados, recuperação dos backups.<br>Assim que o ambiente retornar à condição normal de operação, as áreas de negócio são informadas da situação atual do sistema, para que retome as atividades e realize os registros das informações dos e-mails que foram trocados conforme descrito no item 4 subitem B.<br>Recursos necessários:<br>Backup do banco de dados do SAP ECC, conforme estabelecido pela equipe de TI em padrões<br>técnicos do FDT. Equipe de Vendas/ Assistência Técnica/ TI<br>Informações de entrada:<br>Após restabelecimento do sistema, os usuários devem ser informados do retorno do sistema e<br>devem providenciar o registro das informações que foram trocadas através de e-mail com os<br>clientes e as demais áreas internas enquanto o sistema estava indisponível (Nº da<br>manifestação / Nº do incidente / Conteúdo da Reclamação dentro outras informações)<br>Em caso de perda de dados, será necessária a recuperação dos e-mails trocados<br>anteriormente entre as áreas participantes do processo para refazer no sistema (QM) o fluxo<br>da reclamação do cliente que foi perdida.<br>Armazenamento:<br>Bancos de dados de backup, espelhamento e email´s.<br>Frequência da execução:<br>Os backups do banco de dados são realizados diariamente. Os e-mails de contato com ocliente<br>devem ser guardados pelo prazo mínimo de 72 horas.<br>Responsável:<br>O backup do banco de dados é de responsabilidade da equipe de TI. Avaliação dos dados e<br>re-inclusão no sistema o Especialista de Assistência Técnica.<br></div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Máquina de Lingotamento Contínuo 1</td>
+      <td>•	Fabiano Barbosa: fabiano.barbosa@arcelormittal.com.br •	Harry Knikkink: harry.knikkink@arcelormittal.com.br •	Euclezio Mognato: euclezio.mognato@arcelormittal.com.br •	Alessandro Almeida: alessandro.b.almeida@arcelormittal.com.br</td>
+      <td>ArcelorMittal Tubarão;</td>
+      <td>DI - Vice Presidência de Operações Tubarão, Vega e Contagem</td>
+      <td>IPPL - Gerência de Área de Operação de Lingotamento Contínuo</td>
+      <td>6 horas</td>
+      <td>Menos de 6 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge sim'>TI/TA: Sim</span><span class='badge sim'>Recuperação: Sim</span><br><span class='btn-detalhes' onclick="toggleDetails('9')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_9' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Máquina de Lingotamento Contínuo 1</div>
+            <div class='item'><b>Tipo do processo</b>Primário</div>
+            <div class='item'><b>Descrição do processo</b>O processo siderúrgico denominado Lingotamento Contínuo tem por finalidade controlar a solidificação do aço líquido produzido no BOF para a formato de placas. A panela de aço é recebida diretamente do BOF, ou após tratamento no refino secundário, e é transportada até uma torre giratória da máquina de lingotamento. <br><br>Ao passar por dentro da máquina através dos veios, o aço é resfriado por sistemas de sprays de água de forma controlada. Quando o aço está na posição horizontal, ele é finalmente solidificado, possibilitando o corte a gás com o comprimento desejado pelo cliente.<br><br>A placa cortada é então pesada, identificada, e encaminhada para o Laminador de Tiras à Quente (LTQ), onde se transformará em bobina de aço, ou para o Condicionamento de Placas, onde receberá tratamento para correção, verificação de qualidade e ajustes</div>
+            <div class='item'><b>Impacto operacional</b>Baixo</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>50 &lt; i &lt;= 100</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Baixo</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Alta (&gt;=3)</div>
+            <div class='item'><b>Sistemas utilizados</b>Sistema de N2 da MLC1, Sistema de N2 do BOF, Sistema de Coordenação da Aciaria, Sistema de Programação da Aciaria.</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>6 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>O processo de lingotamento contínuo é altamente dependente do sistema de N2 da MLC1. Este sistema é responsável por capturar todas as informações sobre eventos de qualidade das placas, controlar o resfriamento do processo, configurar o corte e a marcação das placas, detectar misturas de aço, entre outras funções essenciais para o processo. <br><br>Sem o sistema de N2 é possível produzir aços das aplicações finais ( 2A, 2B, 2L, 3A, 3B, 3O, 7A e 7B) até o limite de 6 horas visto que o retrabalho para controlar dimensão e eventos de qualidade em manual é elevado.<br>; Após o julgamento da corrida as informações primordias são transmitidas para o CPCS, portanto uma falha no N2 do MLC afetaria somente as corridas ainda não julgadas. Após produzidas, as corridas não demoram mais do 3 horas para serem julgadas, geralmente esse processo é finalizado uma hora após o corte da última placa.; Considerando que o sistema deve ser reestabelecido em até 6 horas. Com uma parada de 1,5 hora a Operação consegue iniciar a produção de aços que podem ser produzidos sem o N2, portanto o impacto seria de 26 mil $; Dependendo do cenário da Aciaria (MLC2 parada para manutenção e MLC3 direcionada para placa venda) uma parada prolongada da MLC1 pode ocasionar um desabastecimento e possível parada no Laminador de Tiras a Quente. Se um MLC para, pode ser necessário parar alguma estação de refino ou convertedor para que não fique ociosa.; Ao avaliar o cenário mais crítico da Operação, com um alto saldo de Gusa e outras MLCs paradas para manutenção, uma parada inesperada da MLC1 por 6 horas pode exigir o descarte de Gusa no Pátio de Emergência. Isso poderia resultar na emissão de gases poluentes, atraindo potencial cobertura da mídia local.; Está em fase de elaboração o padrão para o primeiro atendimento e recuperação caso haja um desastre (DRP).</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Gestão de coleta e entrega de correspondências na área interna da empresa e expedição de correspondências externas.</td>
+      <td>Patrícia G Daher Raya / patricia.daher@arcelormittal.com.br / 27 9 9292-8661</td>
+      <td>ArcelorMittal Tubarão;</td>
+      <td>PDP - Diretoria de Pessoas Bem-Estar, Saúde e Segurança Planos LATAM</td>
+      <td>PDG - Gerencia Geral de Pessoas</td>
+      <td>12 horas</td>
+      <td>6 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge nao'>TI/TA: Não</span><span class='badge nao'>Recuperação: Não</span><br><span class='btn-detalhes' onclick="toggleDetails('10')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_10' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Gestão de coleta e entrega de correspondências na área interna da empresa e expedição de correspondências externas.</div>
+            <div class='item'><b>Tipo do processo</b>Suporte</div>
+            <div class='item'><b>Descrição do processo</b>Movimentação de correspondencia interna<br>1 - Empregado registra o envio do documento no sistema<br>2 - Equipe de mensageria coleta<br>3 - Entrega no destino identificado no sistema e o destinatário atesta o recebimento.<br><br>Movimentação de correspondencia externa:<br>1 - Empregado registra o envio do documento no sistema<br>2 - Equipe de mensageria coleta e faz a expedição da correspondencia através de empresa transportadora, registrando a saída no sistema.</div>
+            <div class='item'><b>Impacto operacional</b>Irrelevante</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Baixo</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Alta (&gt;=3)</div>
+            <div class='item'><b>Sistemas utilizados</b>Sistema Tracker - Mensageria<br>SAP ECC</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>12 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>Várias áreas podem ser afetadas, porém, com baixo impacto ou irrelevante.</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Aceite de pedidos FC LATAM  (CIS)</td>
+      <td>Laura Gomes / laura.gomes@arcelormittal.com.br</td>
+      <td>ArcelorMittal Tubarão;</td>
+      <td>DC - Vice Presidência Comercial Aços Planos LATAM</td>
+      <td>CIS - Gerência de Serviços de Vendas</td>
+      <td>12 horas</td>
+      <td>24 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge sim'>TI/TA: Sim</span><span class='badge sim'>Recuperação: Sim</span><br><span class='btn-detalhes' onclick="toggleDetails('11')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_11' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Aceite de pedidos FC LATAM  (CIS)</div>
+            <div class='item'><b>Tipo do processo</b>Suporte</div>
+            <div class='item'><b>Descrição do processo</b>Com base nos pedidos dos clientes e nos planos comerciais, o registro de consultas de clientes e ordens de venda escritura no sistema SAP a necessidade dos clientes. Através de interfaces com sistemas legados (CPCS e GPAO) essas ordens de venda são convertidas em necessidades de produção nas usinas, dando início ao processo produtivo da empresa.</div>
+            <div class='item'><b>Impacto operacional</b>Irrelevante</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Irrelevante</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Baixo (&lt;1)</div>
+            <div class='item'><b>Sistemas utilizados</b>SAP ECC<br>C4C<br>CPCS<br>GPAO</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>12 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>Uma falha pode causar grande atraso no recebimento das Ordens nas usinas, gerando<br>grandes problemas para a produção e posteriormente ao faturamento.; Um atraso superior a 12 horas pode comprometer o registro das Consultas de Clientes e<br>Ordens de Vendas nos sistemas produtivos nas datas corretas e, consequentemente,<br>impactar a produção.; No caso de perda total das informações das Consultas e Ordens de Vendas, é possível a<br>recuperação automática parcial ou total da massa de dados, através das informações<br>guardadas em sistemas legados e interfaces. O que não puder ser recuperado<br>automaticamente pela TI tem que ser recuperado manualmente pela área de Vendas.; O impacto no registro de Consultas de Clientes e Ordens de Venda não é diretamente<br>quantificável. Na hipótese de indisponibilidade superior a uma semana, os planos<br>produtivos e de faturamento poderão ser afetados. Porém, a quantificação não é direta.<br>No caso do Impacto Financeiro por Penalidades Contratuais e Legais, segue a descrição<br>abaixo:<br>Na hipótese de grande atraso no registro de Consultas de Clientes e Ordens de Vendas, a<br>produção pode ser impactada, gerando problemas de fornecimentos com os clientes.<br>Existem multas contratuais que podem ser<br>cobradas no caso de parada de fornecimento para alguns clientes específicos.; A criticidade maior está na garantia da execução do plano comercial de produção e<br>despacho, de AMB - Planos. Porém, temos um lead time aproximado de 60 dias.; A recuperação de dados se dá a partir da análise do que foi perdido e então definido o quê<br>e como fazer para a recuperação. Este processo pode ser diferente para cada situação de<br>perda de dados e, portanto, não há motivo para treinamento.</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+    <tr>
+      <td>Aceite de pedidos FC LATAM (CAV)</td>
+      <td>Thiago Bordal de Oliveira Braga/thiago.braga@arcelormittal.com.br/27 99292 1053 </td>
+      <td>ArcelorMittal Tubarão;</td>
+      <td>DC - Vice Presidência Comercial Aços Planos LATAM</td>
+      <td>CAV - Vendas automotivas</td>
+      <td>12 horas</td>
+      <td>24 horas</td>
+      <td><span class='badge sim'>Negócio: Sim</span><span class='badge sim'>TI/TA: Sim</span><span class='badge sim'>Recuperação: Sim</span><br><span class='btn-detalhes' onclick="toggleDetails('12')">Ver detalhes</span></td>
+    </tr>
+    <tr>
+      <td colspan='8' style='padding:0;border-bottom:1px solid var(--border)'>
+        <div id='painel_12' class='painel grad-border'>
+          <div class='grid2'>
+            <div class='item'><b>Nome completo do processo</b>Aceite de pedidos FC LATAM (CAV)</div>
+            <div class='item'><b>Tipo do processo</b>Suporte</div>
+            <div class='item'><b>Descrição do processo</b>Com base nos pedidos dos clientes e nos planos comerciais, o registro de consultas de clientes e ordens de venda escritura no sistema SAP a necessidade dos clientes. Através de interfaces com sistemas legados (CPCS e GPAO) essas ordens de venda são convertidas em necessidades de produção nas usinas, dando início ao processo produtivo da empresa.</div>
+            <div class='item'><b>Impacto operacional</b>Irrelevante</div>
+            <div class='item'><b>Impacto financeiro (lucro cessante)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto legal (penalidades)</b>Sem Impacto</div>
+            <div class='item'><b>Impacto reputacional (sociedade/mercado)</b>N/D</div>
+            <div class='item'><b>Impacto perante clientes</b>Irrelevante</div>
+            <div class='item'><b>Impacto perante fornecedores</b>N/D</div>
+            <div class='item'><b>Dependências do processo / Áreas impactadas</b>Baixo (&lt;1)</div>
+            <div class='item'><b>Sistemas utilizados</b>SAP ECC<br>C4C<br>CPCS<br>GPAO</div>
+            <div class='item'><b>Tempo máximo tolerável de interrupção</b>12 horas</div>
+            <div class='item'><b>Recursos necessários</b>N/D</div>
+            <div class='item'><b>Comentários / Observações</b>Uma falha pode causar grande atraso no recebimento das Ordens nas usinas, gerando<br>grandes problemas para a produção e posteriormente ao faturamento.; No caso de perda total das informações das Consultas e Ordens de Vendas, é possível a<br>recuperação automática parcial ou total da massa de dados, através das informações<br>guardadas em sistemas legados e interfaces. O que não puder ser recuperado<br>automaticamente pela TI tem que ser recuperado manualmente pela área de Vendas.; O impacto no registro de Consultas de Clientes e Ordens de Venda não é diretamente<br>quantificável. Na hipótese de indisponibilidade superior a uma semana, os planos<br>produtivos e de faturamento poderão ser afetados. Porém, a quantificação não é direta.<br>No caso do Impacto Financeiro por Penalidades Contratuais e Legais, segue a descrição<br>abaixo:<br>Na hipótese de grande atraso no registro de Consultas de Clientes e Ordens de Vendas, a<br>produção pode ser impactada, gerando problemas de fornecimentos com os clientes.<br>Existem multas contratuais que podem ser<br>cobradas no caso de parada de fornecimento para alguns clientes específicos.; A criticidade maior está na garantia da execução do plano comercial de produção e<br>despacho, de AMB - Planos. Porém, temos um lead time aproximado de 60 dias.; A recuperação de dados se dá a partir da análise do que foi perdido e então definido o quê<br>e como fazer para a recuperação. Este processo pode ser diferente para cada situação de<br>perda de dados e, portanto, não há motivo para treinamento.</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  <div class='footer'>Estilo atualizado: bordas em gradiente (laranja → rosa escuro → roxo), títulos em cinza escuro e fontes menores.</div>
+</body>
+</html>09:41 10/03/2026
